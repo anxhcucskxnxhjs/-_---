@@ -1,0 +1,9 @@
+digraph G {
+graph [rankdir=TB, nodesep=.16,ranksep=.28,bgcolor=white];node [shape=component,fontsize=15,fontname="Liberation Sans"];edge [fontsize=12,fontname="Liberation Sans"];
+subgraph cluster1 {label="Представление";ui[label="Кабинет пользователя"];}
+subgraph cluster2 {label="Сценарии приложения";deal[label="Сделки"];review[label="Отзывы"];arb[label="Арбитраж"];proj[label="Проекты"];profile[label="Профили"];}
+subgraph cluster3 {label="Предметная модель";rules[label="Правила сделки"];port[label="Порт хранения"];}
+subgraph cluster4 {label="Инфраструктура";repo[label="SQL-репозиторий"];}
+ui -> deal[label="open"];ui -> proj[label="publish"];ui -> review[label="post"];ui -> arb[label="resolve"];ui -> profile[label="get"];
+arb -> rules;deal -> rules;review -> rules;proj -> port;profile -> port;deal -> port;repo -> port[style=dashed,label="реализует"];
+}

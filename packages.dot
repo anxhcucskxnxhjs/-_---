@@ -1,0 +1,4 @@
+digraph G {
+graph [rankdir=TB,ranksep=.26];node[shape=folder,fontname="Liberation Sans",fontsize=15];edge[fontname="Liberation Sans",fontsize=12,label="«import»"];
+ui -> application; application -> domain;infrastructure -> domain;bootstrap -> ui;bootstrap -> infrastructure;
+}
